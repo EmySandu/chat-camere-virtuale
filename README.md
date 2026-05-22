@@ -15,8 +15,7 @@ Implementare in **Python 3.12** folosind **doar standard library** (`socket`, `t
 5. [Protocolul](#protocolul)
 6. [Structura proiectului](#structura-proiectului)
 7. [Scenarii demonstrate](#scenarii-demonstrate)
-8. [Troubleshooting](#troubleshooting)
-9. [Concepte de retele ilustrate](#concepte-de-retele-ilustrate)
+
 
 ---
 
@@ -240,34 +239,6 @@ Conform spec-ului, urmatoarele scenarii sunt demonstrabile in 2-3 minute:
 
 ---
 
-## Troubleshooting
-
-| Simptom | Cauza probabila | Solutie |
-|---|---|---|
-| Build esueaza la `docker-compose build` | Docker Desktop nu ruleaza | Porneste Docker Desktop, asteapta balena alba in tray |
-| Codul nou nu se reflecta dupa restart | Imaginea e in cache | `start.bat` forteaza rebuild implicit. Daca rulezi manual, foloseste `docker-compose build` explicit |
-| Clientii primesc "Timeout - serverul nu a raspuns" | Server-ul nu e ridicat sau nu poate primi broadcast | Verifica ca server-ul afiseaza `[BROADCAST] Listener UDP activ pe portul 50000` |
-| Mesajele multicast nu ajung intre clienti | Firewall Windows blocheaza, sau clientii nu sunt in aceeasi camera | Verifica `/list` cu marker, dezactiveaza temporar firewall Docker |
-| `address already in use` la pornire | Container vechi inca ruleaza | `.\stop.bat` apoi reporneste |
-| Containere "stuck" dupa CTRL+C | --rm n-a apucat sa curate | `docker-compose down --remove-orphans` |
-
----
-
-## Concepte de retele ilustrate
-
-| Concept | Unde apare in cod |
-|---|---|
-| **UDP socket** (`SOCK_DGRAM`) | `server.py` si `client.py`, ambele tipuri de socket |
-| **Broadcast** (`SO_BROADCAST` + `255.255.255.255`) | `construieste_broadcast_sock()` in server, `construieste_discovery_socket()` in client |
-| **Multicast cu IGMP** (`IP_ADD_MEMBERSHIP` / `IP_DROP_MEMBERSHIP`) | `_intra_in_grup()` si `_iese_din_grup()` in client |
-| **Adrese multicast admin-scoped** (`239.x.x.x`) | `PREFIX_MULTICAST_CAMERE = "239.10.10."` in protocol.py |
-| **Reutilizare port** (`SO_REUSEADDR`) | Toate socket-urile UDP create |
-| **Concurenta cu threading** + `Lock` | `camere_lock`, `camere_lock`, `stare_lock` |
-| **Protocol text line-oriented** | `protocol.py` cu serializare/deserializare |
-| **Dockerizare** cu network bridge | `Dockerfile` + `docker-compose.yml` |
-| **Filtrarea ecoului propriu** (multicast loopback) | Filtru `expeditor == nume_user` in `listener_chat` |
-
----
 
 ## Despre proiect
 
@@ -275,4 +246,4 @@ Conform spec-ului, urmatoarele scenarii sunt demonstrabile in 2-3 minute:
 - **Tema**: 23 — Chat cu camere virtuale
 - **Limbaj**: Python 3.12, standard library
 - **Container**: `python:3.12-slim`
-- **Specificatia originala**: [`23-chat-cu-camere-virtuale.md`](23-chat-cu-camere-virtuale.md) — cerintele complete date de profesor
+- **Specificatia originala**: [`23-chat-cu-camere-virtuale.md`](23-chat-cu-camere-virtuale.md)
