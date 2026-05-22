@@ -1,0 +1,28 @@
+services:
+  server:
+    build: .
+    command: ["python", "server.py"]
+    stdin_open: true     # admin CLI are nevoie sa primeasca input
+    tty: true            # aloca un terminal frumos in container
+    networks:
+      - chat_net
+
+  client1:
+    build: .
+    command: ["python", "client.py", "Andreea"]
+    stdin_open: true
+    tty: true
+    networks:
+      - chat_net
+
+  client2:
+    build: .
+    command: ["python", "client.py", "Alex"]
+    stdin_open: true
+    tty: true
+    networks:
+      - chat_net
+
+networks:
+  chat_net:
+    driver: bridge

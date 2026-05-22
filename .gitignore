@@ -1,0 +1,34 @@
+# Python bytecode si cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Medii virtuale (nu sunt necesare, dar in caz ca user-ul creeaza unul local)
+.venv/
+venv/
+env/
+
+# IDE-uri / editoare
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs locale (in caz ca redirectionezi vreodata `docker-compose logs > file`)
+*.log
+
+# Fisiere de configurare locala / secrete (preventiv)
+.env
+.env.local
+*.local
+
+# Note personale / draft-uri locale
+notite.md
+TODO_personal.md
+*.draft.md
